@@ -1,0 +1,13 @@
+{
+  "name": "fe-sec-040",
+  "version": "1.0.0",
+  "private": true,
+  "description": "夜场检票票务系统：多级栏名、读屏一致的票组/票种、三场合成票务与可访问性验证",
+  "scripts": {
+    "test": "node test/a11y.test.js",
+    "perf": "node test/perf.test.js"
+  },
+  "dependencies": {
+    "puppeteer": "^26.1.0"
+  }
+}

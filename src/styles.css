@@ -1,0 +1,90 @@
+:root {
+  --ink: #1d2433;
+  --paper: #f7f8fb;
+  --line: #c9d0dd;
+  --brand: #2456d6;
+  --warn: #b3261e;
+  --ok: #1b7a3d;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.5;
+}
+.skip-link {
+  position: absolute; left: -999px; top: 0;
+  background: #fff; padding: 8px 14px; z-index: 10;
+}
+.skip-link:focus { left: 8px; top: 8px; }
+.masthead { padding: 18px 24px 8px; }
+.masthead h1 { margin: 0 0 4px; font-size: 22px; }
+.sub { margin: 0; color: #55607a; font-size: 14px; }
+main { padding: 12px 24px 48px; max-width: 1180px; margin: 0 auto; }
+h2 { font-size: 17px; margin: 18px 0 8px; }
+.label { font-size: 13px; font-weight: 700; display: block; margin-bottom: 4px; }
+.hint { font-size: 12px; color: #66708a; margin: 4px 0; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+.field { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.show-tabs { display: flex; gap: 8px; }
+.show-tab {
+  border: 1px solid var(--line); background: #eef1f8; color: var(--ink);
+  border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer;
+}
+.show-tab[aria-selected="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+.admin-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.admin-row label { font-size: 13px; font-weight: 600; }
+input, select, button {
+  font: inherit; padding: 6px 10px; border-radius: 8px;
+  border: 1px solid var(--line); background: #fff; color: var(--ink);
+}
+button { cursor: pointer; }
+button.primary { background: var(--brand); color: #fff; border-color: var(--brand); font-weight: 700; padding: 8px 22px; }
+button.primary[aria-disabled="true"] { background: #9aa6c2; border-color: #9aa6c2; cursor: not-allowed; }
+button:focus-visible, input:focus-visible, select:focus-visible,
+[tabindex]:focus-visible, .radio-cell:focus-within {
+  outline: 3px solid #ffb020; outline-offset: 2px;
+}
+
+.table-wrap { overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+th, td {
+  border: 1px solid var(--line); padding: 8px 10px;
+  vertical-align: top; text-align: left; word-break: break-word;
+  overflow-wrap: anywhere;
+}
+thead th { background: #eef1f8; }
+th[scope="colgroup"] { text-align: center; border-bottom: 2px solid #8ea0c4; }
+.ticket-table col.c-code { width: 118px; }
+.ticket-table col.c-type { width: 150px; }
+.ticket-table col.c-status { width: 92px; }
+.ticket-table col.c-action { width: 110px; }
+.ticket-table col.c-expand { width: 56px; }
+/* 长票种名：放大时换行而不是溢出或裁切 */
+.type-name { white-space: normal; overflow-wrap: anywhere; word-break: break-word; min-width: 0; }
+
+.radio-cell { text-align: center; }
+.radio-cell input { margin: 0; }
+tr.row-available { background: #fff; }
+tr.row-revoked { background: #fbeceb; }
+tr.row-other-show { background: #f1f3f8; color: #6a7390; }
+tr.detail-row td { background: #fbfcff; font-size: 13px; color: #445; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.badge-ok { background: #e2f4e8; color: var(--ok); }
+.badge-warn { background: #fbe3e1; color: var(--warn); }
+.badge-muted { background: #e6e9f2; color: #5a637c; }
+.issue-panel { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 18px 0; }
+.issue-grid { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+output { display: inline-block; background: #eef1f8; border-radius: 8px; padding: 8px 14px; min-width: 220px; }
+.msg { min-height: 22px; font-weight: 700; margin: 10px 0 0; }
+.msg.err { color: var(--warn); }
+.msg.ok { color: var(--ok); }
+.recv-table th, .recv-table td { font-size: 13px; }
+
+@media (max-width: 760px) {
+  main { padding: 10px; }
+  th, td { padding: 6px; font-size: 13px; }
+}

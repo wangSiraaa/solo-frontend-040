@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>夜场检票 · 剧团合成票务台</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#issue-panel">跳到出票面板</a>
+<header class="masthead">
+  <h1>夜场检票 · 剧团合成票务台</h1>
+  <p class="sub">读屏播出的票组须与收件栏一致；改栏名不改票种；撤档只拒该类。</p>
+</header>
+
+<main>
+  <section class="toolbar" aria-label="场次与后台控制">
+    <div class="field" role="group" aria-labelledby="show-h">
+      <h2 id="show-h" class="label">当前场次（出票授权范围）</h2>
+      <div id="show-tabs" class="show-tabs" role="tablist" aria-label="选择当前场次"></div>
+    </div>
+    <div class="field admin" role="group" aria-labelledby="admin-h">
+      <h2 id="admin-h" class="label">剧团后台（栏名 / 撤档）</h2>
+      <div class="admin-row">
+        <label for="group-select">票组</label>
+        <select id="group-select"></select>
+        <label for="rename-input">栏名改名</label>
+        <input id="rename-input" type="text" maxlength="20" aria-describedby="rename-help">
+        <button id="rename-btn" type="button">只改栏名</button>
+        <span id="rename-help" class="hint">仅改显示名，票种与已出票不变</span>
+      </div>
+      <div class="admin-row">
+        <label for="type-select">票种</label>
+        <select id="type-select"></select>
+        <button id="revoke-btn" type="button">本场撤掉该票种</button>
+        <button id="restore-btn" type="button">恢复该票种</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="table-h">
+    <h2 id="table-h">领票表（多级栏名）</h2>
+    <p class="hint">长票种名在窗口放大时自动换行；细票种说明仅展开该行后取得。</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="领票表滚动区" aria-describedby="table-h">
+      <table id="ticket-table" class="ticket-table">
+        <thead>
+          <tr>
+            <th rowspan="2" scope="col" id="h-expand">展开</th>
+            <th rowspan="2" scope="col" id="h-code">票码</th>
+            <th colspan="3" scope="colgroup" id="h-g-a"></th>
+            <th colspan="3" scope="colgroup" id="h-g-b"></th>
+            <th colspan="3" scope="colgroup" id="h-g-c"></th>
+            <th rowspan="2" scope="col" id="h-status">状态</th>
+            <th rowspan="2" scope="col" id="h-action">放行</th>
+          </tr>
+          <tr id="subhead-row"></tr>
+        </thead>
+        <tbody id="ticket-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="issue-panel" class="issue-panel" aria-labelledby="issue-h">
+    <h2 id="issue-h">选票与放行</h2>
+    <div class="issue-grid">
+      <div>
+        <span class="label">当前选中</span>
+        <output id="selection-out" aria-live="polite">未选票据</output>
+      </div>
+      <button id="issue-btn" type="button" class="primary" aria-disabled="true">出票放行</button>
+    </div>
+    <p id="msg" class="msg" role="alert" aria-live="assertive"></p>
+  </section>
+
+  <section aria-labelledby="recv-h">
+    <h2 id="recv-h">收件栏（已签实收，长期可查）</h2>
+    <div class="table-wrap" role="region" aria-label="收件栏">
+      <table class="recv-table">
+        <thead>
+          <tr>
+            <th scope="col">收件号</th>
+            <th scope="col">实收代码</th>
+            <th scope="col">授权场次</th>
+            <th scope="col">播出票组</th>
+            <th scope="col">票种</th>
+            <th scope="col">签收时间</th>
+          </tr>
+        </thead>
+        <tbody id="recv-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
